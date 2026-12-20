@@ -1,5 +1,9 @@
 <?php
 
+namespace App;
+
+use DateTime;
+
 class Delivery {
     private DateTime $createdAt;
     private DateTime $estimatedAt;
@@ -11,12 +15,10 @@ class Delivery {
         $this->deliveredAt = $deliveredAt ? new DateTime($deliveredAt) : null;
     }
 
- 
     public function isLate(): bool {
         $endTime = $this->deliveredAt ?? new DateTime();
         return $endTime > $this->estimatedAt;
     }
-
 
     public function getDelayMinutes(): int {
         if (!$this->isLate()) {
@@ -24,12 +26,10 @@ class Delivery {
         }
         $endTime = $this->deliveredAt ?? new DateTime();
         $diff = $endTime->diff($this->estimatedAt);
-        
-       
+
         return ($diff->days * 24 * 60) + ($diff->h * 60) + $diff->i;
     }
 
- 
     public function getDeliveryTime(): ?int {
         if (!$this->deliveredAt) {
             return null; // Еще не доставлено
