@@ -1,5 +1,9 @@
 <?php
 
+namespace App;
+
+use DateTime;
+
 class CarRental {
     private DateTime $pickupDate;
     private DateTime $returnDate;
@@ -14,20 +18,17 @@ class CarRental {
     public function getDays(): int {
         $diff = $this->returnDate->diff($this->pickupDate);
         $days = (int)$diff->days;
-        
-  
+
         if ($this->returnDate < $this->pickupDate) {
             return 0;
         }
         return $days;
     }
 
-   
     public function getTotalPrice(): float {
         return $this->getDays() * $this->pricePerDay;
     }
 
-   
     public function isOverdue(): bool {
         $now = new DateTime();
         return $now > $this->returnDate;
